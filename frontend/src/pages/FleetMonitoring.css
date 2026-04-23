@@ -1,0 +1,200 @@
+.map-card { overflow: hidden; }
+
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.map-wrapper { position: relative; }
+
+.map-loading {
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+
+.delivery-select {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  padding: 8px 12px;
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition);
+}
+
+.delivery-select:focus { border-color: var(--primary); }
+
+/* Speed gauge */
+.speed-display {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.speed-gauge {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.speed-gauge.normal { border-color: var(--success); box-shadow: 0 0 20px rgba(16,185,129,0.2); }
+.speed-gauge.warning { border-color: var(--warning); box-shadow: 0 0 20px rgba(245,158,11,0.2); }
+.speed-gauge.critical { border-color: var(--danger); box-shadow: 0 0 20px rgba(239,68,68,0.2); }
+
+.speed-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.speed-unit {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.speed-stats { display: flex; flex-direction: column; gap: 8px; }
+
+.speed-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+}
+
+.speed-stat-label { font-size: 12px; color: var(--text-secondary); }
+.speed-stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.text-warning { color: var(--warning) !important; }
+.text-success { color: var(--success) !important; }
+
+/* Driver behavior */
+.behavior-list { display: flex; flex-direction: column; gap: 0; }
+
+.behavior-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.behavior-row:last-child { border-bottom: none; }
+.behavior-label { font-size: 13px; color: var(--text-secondary); }
+
+.behavior-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.behavior-value.status-normal { color: var(--success); }
+.behavior-value.status-warning { color: var(--warning); }
+.behavior-value.status-critical { color: var(--danger); }
+
+/* Progress */
+.progress-info { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.progress-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Checkpoints */
+.checkpoints { display: flex; flex-direction: column; gap: 0; }
+
+.checkpoint {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  position: relative;
+}
+
+.checkpoint:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 24px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.checkpoint-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  margin-top: 2px;
+  z-index: 1;
+  background: var(--bg-card);
+}
+
+.checkpoint.done .checkpoint-dot {
+  border-color: var(--success);
+  background: var(--success);
+}
+
+.checkpoint.pending .checkpoint-dot {
+  border-color: var(--text-muted);
+}
+
+.checkpoint-name { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.checkpoint-loc { font-size: 11px; color: var(--text-muted); }

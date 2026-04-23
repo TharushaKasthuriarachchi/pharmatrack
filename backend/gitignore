@@ -1,0 +1,29 @@
+# ── Firebase credentials (NEVER push) ────────────────────────────────
+serviceAccountKey.json
+.env
+
+# ── Python ────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+venv/
+env/
+.venv/
+
+# ── ML Models (large binary files) ───────────────────────────────────
+backend/ml/*.pkl
+
+# ── Node / React ──────────────────────────────────────────────────────
+node_modules/
+build/
+.npm/
+
+# ── IDE ───────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+
+# ── OS ────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

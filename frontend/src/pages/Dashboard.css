@@ -1,0 +1,346 @@
+.dashboard-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 16px;
+  color: var(--text-secondary);
+}
+
+.loading-spinner-lg {
+  width: 40px; height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.header-left { flex: 1; }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.last-updated {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+/* ── Delivery filter ────────────────────────────────────────────────── */
+.delivery-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.delivery-select-dashboard {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  padding: 8px 12px;
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition);
+  min-width: 200px;
+}
+
+.delivery-select-dashboard:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* ── Selected delivery banner ───────────────────────────────────────── */
+.delivery-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--primary-glow);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  animation: fadeInUp 0.3s ease;
+}
+
+.banner-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.banner-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary-light);
+}
+
+.banner-route {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.banner-date {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.banner-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.banner-readings {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── Environment details ────────────────────────────────────────────── */
+.env-details { display: flex; flex-direction: column; gap: 0; }
+
+.env-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.env-row:last-child { border-bottom: none; }
+
+.env-label { font-size: 13px; color: var(--text-secondary); }
+
+.env-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.env-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.env-value.normal { color: var(--success); }
+.env-value.warning { color: var(--warning); }
+.env-value.critical { color: var(--danger); }
+
+.env-safe {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ── Device list ────────────────────────────────────────────────────── */
+.device-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.device-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.device-icon {
+  font-size: 16px;
+  width: 32px; height: 32px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.device-name { flex: 1; font-size: 13px; color: var(--text-primary); }
+
+.device-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--success);
+  font-weight: 500;
+}
+
+.device-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── Deliveries list ────────────────────────────────────────────────── */
+.deliveries-list { display: flex; flex-direction: column; gap: 8px; }
+
+.delivery-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.delivery-row:hover { border-color: var(--border-hover); }
+
+.delivery-row.active-delivery {
+  border-color: var(--primary);
+  background: var(--primary-glow);
+}
+
+.delivery-row.active-delivery .delivery-id {
+  color: var(--primary-light);
+}
+
+.delivery-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-light);
+  min-width: 44px;
+}
+
+.delivery-info { flex: 1; }
+
+.delivery-date {
+  font-size: 12px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.delivery-route { font-size: 11px; color: var(--text-muted); }
+
+.delivery-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delivery-temp {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* ── Stats bar ──────────────────────────────────────────────────────── */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 20px;
+}
+
+.stat-summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-summary-icon { font-size: 18px; }
+
+.stat-summary-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-light);
+}
+
+.stat-summary-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── ML Business Impact Card ─────────────────────────────────────────── */
+.ml-impact-card {
+  border: 1px solid rgba(59,130,246,0.3);
+  background: linear-gradient(135deg, rgba(59,130,246,0.05), rgba(139,92,246,0.05));
+}
+
+.ml-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.ml-impact-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.ml-impact-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ml-impact-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ml-impact-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.ml-recommendation {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(59,130,246,0.08);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--primary);
+}
+
+.ml-rec-icon { font-size: 16px; flex-shrink: 0; }
+
+.ml-rec-text {
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
